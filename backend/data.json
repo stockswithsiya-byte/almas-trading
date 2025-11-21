@@ -1,0 +1,15 @@
+// data.js
+export const users = [
+  {
+    id: 1,
+    name: "Admin",
+    email: "admin@almas.com",
+    passwordHash: null, // set on first start
+    role: "admin",
+    walletBalance: 0,
+    active: true
+  }
+];
+
+export const trades = []; // { id, userId, pair, type, amount, sl, tp, status, entryPrice, currentPrice, pnl }
+export const walletTransactions = []; // { id, userId, amount, reason, byAdminId, createdAt }

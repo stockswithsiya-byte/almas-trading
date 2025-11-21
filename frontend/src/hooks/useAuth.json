@@ -1,0 +1,51 @@
+import { useEffect, useState } from "react";
+import api from "../api";
+
+export function useAuth() {
+  const [user, setUser] = useState(
+    JSON.parse(localStorage.getItem("almas_user") || "null")
+  );
+  const [loading, setLoading] = useState(false);
+
+  const login = async (email, password) => {
+    setLoading(true);
+    try {
+      const { data } = await api.post("/auth/login", { email, password });
+      localStorage.setItem("almas_token", data.token);
+      localStorage.setItem("almas_user", JSON.stringify(data.user));
+      setUser(data.user);
+      return { success: true };
+    } catch (err) {
+      return { success: false, message: err.response?.data?.message || "Error" };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const signup = async (name, email, password) => {
+    setLoading(true);
+    try {
+      const { data } = await api.post("/auth/signup", { name, email, password });
+      localStorage.setItem("almas_token", data.token);
+      localStorage.setItem("almas_user", JSON.stringify(data.user));
+      setUser(data.user);
+      return { success: true };
+    } catch (err) {
+      return { success: false, message: err.response?.data?.message || "Error" };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const logout = () => {
+    localStorage.removeItem("almas_token");
+    localStorage.removeItem("almas_user");
+    setUser(null);
+  };
+
+  useEffect(() => {
+    // Optionally re-fetch /api/me to refresh user data
+  }, []);
+
+  return { user, loading, login, signup, logout, setUser };
+}
